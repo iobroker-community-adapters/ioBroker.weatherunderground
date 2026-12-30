@@ -2834,6 +2834,28 @@ async function checkWeatherVariables() {
             });
         }
 
+        for (const h of [6, 12, 24]) {
+            await adapter.setObjectNotExistsAsync(`forecastHourly.${h}h.sum`, {
+                type: 'channel',
+                common: {
+                    name: {
+                        en: 'Forecast summary',
+                        de: 'Vorhersagezusammenfassung',
+                        ru: 'Сводка прогноза',
+                        pt: 'Resumo da previsão',
+                        nl: 'Samenvatting van de voorspelling',
+                        fr: 'Résumé des prévisions',
+                        it: 'Riepilogo delle previsioni',
+                        es: 'Resumen del pronóstico',
+                        pl: 'Podsumowanie prognozy',
+                        uk: 'Зведення прогнозу',
+                        'zh-cn': '预报摘要',
+                    },
+                },
+                native: { location: adapter.config.location },
+            });
+        }
+
         await adapter.setObjectNotExistsAsync('forecastHourly.6h.sum.precipitation', {
             type: 'state',
             common: {
