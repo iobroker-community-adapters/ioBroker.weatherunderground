@@ -87,12 +87,59 @@ describe('hourly object metadata', () => {
                     assert.equal(object.common.write, false);
                 }
             }
+            const ids = [...objects.keys()];
             for (const h of [6, 12, 24]) {
-                assert.equal(
-                    objects.get(`forecastHourly.${h}h.sum.precipitation`).native.id,
-                    `forecast.${h}h.sum.qpf.${units}`,
-                );
+                const parent = `forecastHourly.${h}h.sum`;
+                assert.equal(objects.get(parent)?.type, 'channel');
+                assert.ok(ids.indexOf(`forecastHourly.${h}h`) < ids.indexOf(parent));
+                for (const state of ['precipitation', 'precipitationChance', 'uv']) {
+                    const child = `${parent}.${state}`;
+                    assert.equal(objects.get(child)?.type, 'state');
+                    assert.ok(ids.indexOf(parent) < ids.indexOf(child));
+                }
+                assert.equal(objects.get(`${parent}.precipitation`).native.id, `forecast.${h}h.sum.qpf.${units}`);
             }
         });
     }
+
+    it('repairs missing sum channels without overwriting existing objects or values', async () => {
+        const existingChannel = { type: 'channel', common: { name: 'My 6h summary' }, native: { custom: true } };
+        const existingState = {
+            type: 'state',
+            common: {
+                name: 'My precipitation',
+                type: 'number',
+                role: 'value.rain',
+                unit: 'mm',
+                read: true,
+                write: false,
+            },
+            native: { id: 'forecast.12h.sum.qpf.metric' },
+        };
+        const objects = new Map();
+        objects.set('forecastHourly.6h.sum', existingChannel);
+        objects.set('forecastHourly.12h.sum.precipitation', existingState);
+        const beforeChannel = structuredClone(existingChannel);
+        const beforeState = structuredClone(existingState);
+        await vm.runInNewContext(`${source}\nadapter = testAdapter; checkWeatherVariables();`, {
+            require: name => (name === '@iobroker/adapter-core' ? {} : adapterRequire(name)),
+            module: { parent: true, exports: {} },
+            testAdapter: {
+                config: { forecast_hourly: true },
+                log: { debug() {} },
+                setObjectNotExistsAsync: async (id, object) => {
+                    if (!objects.has(id)) {
+                        objects.set(id, object);
+                    }
+                },
+                getObjectAsync: async id => objects.get(id),
+                extendObjectAsync: async (id, patch) => Object.assign(objects.get(id).common, patch.common),
+                setStateAsync: async () => assert.fail('Object initialization must not reset state values'),
+            },
+        });
+        assert.deepEqual(objects.get('forecastHourly.6h.sum'), beforeChannel);
+        assert.deepEqual(objects.get('forecastHourly.12h.sum.precipitation'), beforeState);
+        assert.equal(objects.get('forecastHourly.12h.sum')?.type, 'channel');
+        assert.equal(objects.get('forecastHourly.24h.sum')?.type, 'channel');
+    });
 });
