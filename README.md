@@ -144,8 +144,8 @@ Admin sources live in `admin/src/`. Generated `admin/custom/` files are ignored 
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (reloxx13) Remove the disabled legacy API, dashboard key extraction and obsolete parser
-- (copilot) Adapter requires node.js >= 22.19.0 now
 - (reloxx13) Fix location-based website URL discovery and avoid cascading errors when required URLs are unavailable (#509)
 - (Voodoo2man) Fixed missing channels for the 6h, 12h and 24h hourly forecast summaries.
 <!--
