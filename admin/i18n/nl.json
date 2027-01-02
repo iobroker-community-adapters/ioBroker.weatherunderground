@@ -1,7 +1,6 @@
 {
     "weatherunderground_Icon set": "Pictogrammenset",
     "weatherunderground_Icons": "Icons",
-    "weatherunderground_Station - only for current conditions data": "Station - alleen voor huidige conditiegegevens",
     "weatherunderground_Use non-metric system": "Gebruik Engelse eenheden (°F, mijlen)",
     "weatherunderground_apikey": "API sleutel",
     "weatherunderground_apikey_info": "Voer optioneel je eigen NIEUWE PWS-eigenaar apikey in van Weatherunderground, laat deze leeg als je die niet hebt <br/>",

@@ -1,7 +1,6 @@
 {
     "weatherunderground_Icon set": "Conjunto de iconos",
     "weatherunderground_Icons": "Iconos",
-    "weatherunderground_Station - only for current conditions data": "Estación: solo para datos de condiciones actuales",
     "weatherunderground_Use non-metric system": "Usar unidades imperiales (°F, millas)",
     "weatherunderground_apikey": "Clave API",
     "weatherunderground_apikey_info": "Opcionalmente, ingrese su propio propietario de PWS NUEVO de Weatherunderground, déjelo vacío si no tiene uno <br/>",

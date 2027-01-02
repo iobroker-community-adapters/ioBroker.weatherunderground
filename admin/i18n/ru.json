@@ -1,7 +1,6 @@
 {
     "weatherunderground_Icon set": "Набор значков",
     "weatherunderground_Icons": "Иконки",
-    "weatherunderground_Station - only for current conditions data": "Станция - только для данных о текущих условиях",
     "weatherunderground_Use non-metric system": "Используйте имперские единицы измерения (°F, мили)",
     "weatherunderground_apikey": "Api ключ",
     "weatherunderground_apikey_info": "При желании введите свой собственный ключ пользователя NEW PWS от Weatherunderground, оставьте пустым, если у вас его нет <br/>",

@@ -1,7 +1,6 @@
 {
     "weatherunderground_Icon set": "图标集",
     "weatherunderground_Icons": "图示",
-    "weatherunderground_Station - only for current conditions data": "站-仅用于当前状况数据",
     "weatherunderground_Use non-metric system": "使用英制单位（°F，英里）",
     "weatherunderground_apikey": "api键",
     "weatherunderground_apikey_info": "可以选择从Weatherunderground输入您自己的新PWS所有者apikey，如果没有，请留空 <br/>",
