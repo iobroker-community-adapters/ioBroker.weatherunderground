@@ -17,7 +17,7 @@
 
 ## Functionality
 
-Current station measurements, up to 36 hourly forecasts and six daily forecasts from [Weather Underground](https://www.wunderground.com/), with optional regional weather and air-quality data from Weather Company.
+Current station measurements, up to 36 hourly forecasts and six daily forecasts from [Weather Underground](https://www.wunderground.com/), with optional regional weather and air-quality data from The Weather Company.
 
 Data is retrieved once per hour by default. Change the instance schedule to adjust the frequency.
 
@@ -34,7 +34,7 @@ PWS means **Personal Weather Station**, a private weather station. Station measu
 | Key | Default | Data and state IDs |
 | --- | --- | --- |
 | `current` | `true` | Station temperature, humidity, wind, pressure, precipitation, UV, solar radiation and quality control under `forecast.current.*`. |
-| `regionalCurrent` | `false` | **Additional weather and air-quality data** from Weather Company: weather description, icon, visibility and air quality for the surrounding area. Requires `current: true`, valid station coordinates and the website key. Uses `forecast.current.*` and adds up to three requests per run. |
+| `regionalCurrent` | `false` | **Additional weather and air-quality data** from The Weather Company: weather description, icon, visibility and air quality for the surrounding area. Requires `current: true`, valid station coordinates and the website key. Uses `forecast.current.*` and adds up to three requests per run. |
 | `forecast_hourly` | `true` | Up to 36 hourly entries under `forecastHourly.0h`–`forecastHourly.35h`, plus summary states. |
 | `forecast_periods` | `true` | Six calendar dates under `forecast.0d`–`forecast.5d`, starting with today. |
 | `forecast_periods_txt` | `true` | Up to 12 successive day/night text and icon periods under `forecastPeriod.0p`–`forecastPeriod.11p`. Shares the daily response with `forecast_periods`. |
@@ -148,6 +148,7 @@ Admin sources live in `admin/src/`. Generated `admin/custom/` files are ignored 
 - (reloxx13) Remove the disabled legacy API, dashboard key extraction and obsolete parser
 - (reloxx13) Fix location-based website URL discovery and avoid cascading errors when required URLs are unavailable (#509)
 - (Voodoo2man) Fixed missing channels for the 6h, 12h and 24h hourly forecast summaries.
+- (@Apollon77) Revised all texts and the translations
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
